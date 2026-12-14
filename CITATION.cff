@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "protein-function-esm-vs-composition"
+authors:
+  - given-names: "Seren"
+    family-names: "Aitchison"
+repository-code: "https://github.com/seren-aitchison/protein-function-esm-vs-composition"
+license: MIT

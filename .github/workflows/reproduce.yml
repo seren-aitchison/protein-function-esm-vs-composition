@@ -1,0 +1,31 @@
+name: Reproduce pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Regenerate all results from the committed embeddings
+        run: python scripts/run_all.py
+      - name: Run claim tests against regenerated results
+        run: python tests/test_claims.py
+      - name: Report any change to committed metrics
+        run: git diff --stat -- results/classification_metrics.csv || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: protein-esm-results
+          path: results/

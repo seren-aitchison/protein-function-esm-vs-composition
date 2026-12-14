@@ -1,0 +1,5 @@
+# Only needed to regenerate embeddings with scripts/00_fetch_and_embed.py.
+# Not required for the main pipeline or CI (embeddings are committed).
+torch==2.15.0
+fair-esm==2.0.0
+requests==2.34.2

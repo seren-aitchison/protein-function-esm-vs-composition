@@ -1,0 +1,5 @@
+features,split,mean_n_test,mean_auc,sd_auc,mean_ap,sd_ap,mean_f1,sd_f1,mean_accuracy,sd_accuracy
+esm2_embeddings,random,1500,0.946,0.0053,0.9451,0.0046,0.8803,0.0057,0.8803,0.0066
+aa_composition,random,1500,0.7307,0.0043,0.6836,0.0084,0.6931,0.0049,0.6811,0.0032
+esm2_embeddings,family,1505,0.9063,0.019,0.9006,0.0146,0.8257,0.0108,0.832,0.011
+aa_composition,family,1505,0.7154,0.0123,0.6495,0.0309,0.6769,0.0145,0.6641,0.0151
